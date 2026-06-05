@@ -143,7 +143,7 @@ export default function AIAssistant({ isOpen, onClose, triggerEvent }: AIAssista
                     AI
                   </span>
                 </h3>
-                <span className="text-[10px] text-slate-400 mt-1 block">Powered by Gemini &bull; Realtime Event Info</span>
+                <span className="text-[10px] text-slate-400 mt-1 block">Powered by Groq &bull; Realtime Event Info</span>
               </div>
             </div>
 

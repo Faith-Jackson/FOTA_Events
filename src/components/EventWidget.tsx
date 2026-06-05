@@ -220,23 +220,64 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
                       <span className="text-[11px] font-bold uppercase tracking-wider text-slate-200 font-display">Confirm Reservation</span>
                     </div>
 
-                    <button
-                      type="button"
-                      onClick={handleCopyLink}
-                      className="flex items-center gap-1 px-2 py-1 rounded bg-black/40 border border-white/10 hover:border-emerald-550 hover:bg-emerald-950/20 text-[9px] font-bold uppercase text-slate-300 hover:text-white transition cursor-pointer"
-                    >
-                      {copiedLink ? (
-                        <>
-                          <Check className="h-3.5 w-3.5 text-emerald-400 animate-pulse" strokeWidth={3} />
-                          <span className="text-emerald-400 font-bold font-mono">Copied!</span>
-                        </>
-                      ) : (
-                        <>
-                          <Share2 className="h-3 w-3 text-slate-400" />
-                          <span>Share invite</span>
-                        </>
-                      )}
-                    </button>
+                    <div className="flex items-center gap-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          const formatDate = (dateStr: string, timeStr: string) => {
+                            if (!dateStr) return '';
+                            const d = new Date(`${dateStr}T${timeStr || '00:00'}`);
+                            return d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+                          };
+                          const dtStart = formatDate(event.date, event.time);
+                          const dtEnd = event.endDate 
+                            ? formatDate(event.endDate, event.endTime || event.time) 
+                            : dtStart;
+                          
+                          const icsContent = `BEGIN:VCALENDAR
+VERSION:2.0
+BEGIN:VEVENT
+SUMMARY:${event.title}
+DTSTART:${dtStart}
+DTEND:${dtEnd}
+LOCATION:${event.location || ''}
+DESCRIPTION:${event.description || ''}
+END:VEVENT
+END:VCALENDAR`;
+                          
+                          const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+                          const link = document.createElement('a');
+                          link.href = window.URL.createObjectURL(blob);
+                          link.setAttribute('download', `${event.title.replace(/\\s+/g, '_')}.ics`);
+                          document.body.appendChild(link);
+                          link.click();
+                          document.body.removeChild(link);
+                        }}
+                        className="flex items-center gap-1 px-2 py-1 rounded bg-black/40 border border-white/10 hover:border-emerald-550 hover:bg-emerald-950/20 text-[9px] font-bold uppercase text-slate-300 hover:text-white transition cursor-pointer"
+                        title="Download .ics Calendar File"
+                      >
+                        <Calendar className="h-3 w-3 text-slate-400" />
+                        <span>Add to Calendar</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleCopyLink}
+                        className="flex items-center gap-1 px-2 py-1 rounded bg-black/40 border border-white/10 hover:border-emerald-550 hover:bg-emerald-950/20 text-[9px] font-bold uppercase text-slate-300 hover:text-white transition cursor-pointer"
+                      >
+                        {copiedLink ? (
+                          <>
+                            <Check className="h-3.5 w-3.5 text-emerald-400 animate-pulse" strokeWidth={3} />
+                            <span className="text-emerald-400 font-bold font-mono">Copied!</span>
+                          </>
+                        ) : (
+                          <>
+                            <Share2 className="h-3 w-3 text-slate-400" />
+                            <span>Share invite</span>
+                          </>
+                        )}
+                      </button>
+                    </div>
                   </div>
 
                   {/* Input form fields */}
