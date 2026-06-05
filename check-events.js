@@ -1,0 +1,1 @@
+fetch("http://localhost:3000/api/events").then(r => { console.log("OK:", r.ok, "STATUS:", r.status); return r.text() }).then(t => { console.log("BODY:", t.substring(0, 100)); process.exit(0); }).catch(e => { console.error(e); process.exit(1); });

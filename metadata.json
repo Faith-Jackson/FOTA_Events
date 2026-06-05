@@ -1,0 +1,6 @@
+{
+  "name": "FOTA Events",
+  "description": "All your events in one place. Event planning and RSVP tracking app with shared calendars, guest form, and AI event assistant for Foundation of Truth Assembly.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
