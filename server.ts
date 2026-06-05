@@ -179,6 +179,7 @@ let mockEvents: any[] = [{
 }];
 let mockRsvps: any[] = [];
 let mockMembers: any[] = [];
+let mockEnquiries: any[] = [];
 let usingMockDb = false;
 
 // Event CRUD
@@ -471,6 +472,31 @@ app.put("/api/members/:id", requireAdmin, async (req, res) => {
   } catch (e: any) {
     res.status(500).json({ error: e.message });
   }
+});
+
+// Enquiries
+app.get("/api/enquiries", async (req, res) => {
+  try {
+    // Return mock since we don't have supabase table yet for enquiries
+    res.json(mockEnquiries);
+  } catch (e: any) {
+    res.status(500).json({ error: e.message });
+  }
+});
+
+app.post("/api/enquiries", async (req, res) => {
+  const newEnquiry = {
+    id: `enquiry-${Date.now()}`,
+    name: req.body.name,
+    email: req.body.email,
+    message: req.body.message,
+    status: 'Unread',
+    createdAt: new Date().toISOString()
+  };
+
+  mockEnquiries.push(newEnquiry);
+  // Optional: add supabase logic here if 'fota_enquiries' exists
+  res.status(201).json(newEnquiry);
 });
 
 // AI Event Assistant Endpoint (server-side secures key)

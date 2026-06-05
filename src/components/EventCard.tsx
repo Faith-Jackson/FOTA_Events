@@ -20,15 +20,25 @@ export default function EventCard({ event, rsvps, onSelect, onAskAI }: EventCard
   const attendingCount = currentEventRsvps.filter(r => r.status === 'Attending').length;
   const maybeCount = currentEventRsvps.filter(r => r.status === 'Maybe').length;
 
-  const handleCopyLink = (e: React.MouseEvent) => {
+  const handleShare = (e: React.MouseEvent) => {
     e.stopPropagation();
     const shareUrl = `${window.location.origin}?event=${event.id}`;
-    navigator.clipboard.writeText(shareUrl).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }).catch((err) => {
-      console.error("Failed to copy direct event link: ", err);
-    });
+    if (navigator.share) {
+      navigator.share({
+        title: event.title,
+        text: `Check out this event: ${event.title}`,
+        url: shareUrl,
+      }).catch((err) => {
+        console.log("Error sharing", err);
+      });
+    } else {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      }).catch((err) => {
+        console.error("Failed to copy direct event link: ", err);
+      });
+    }
   };
 
   // Compute countdown timer
@@ -183,9 +193,9 @@ export default function EventCard({ event, rsvps, onSelect, onAskAI }: EventCard
               </button>
 
               <button
-                onClick={handleCopyLink}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:bg-white/10 hover:border-black/10 dark:border-white/20 hover:text-slate-900 dark:text-white text-slate-600 dark:text-slate-300 transition cursor-pointer shrink-0"
-                title="Copy Direct Sharing Link"
+                onClick={handleShare}
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:hover:bg-white/10 hover:border-black/10 dark:hover:border-white/20 hover:text-slate-900 dark:hover:text-white text-slate-600 dark:text-slate-300 transition cursor-pointer shrink-0"
+                title="Share Event"
               >
                 {copied ? (
                   <Check className="h-4 w-4 text-blue-400 animate-pulse" />

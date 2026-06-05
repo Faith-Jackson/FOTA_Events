@@ -10,6 +10,7 @@ interface AdminPanelProps {
   events: FOTAEvent[];
   rsvps: RSVP[];
   members: JoiningMember[];
+  enquiries?: any[];
   onAddEvent: (evtData: Partial<FOTAEvent>) => Promise<void>;
   onEditEvent: (id: string, evtData: Partial<FOTAEvent>) => Promise<void>;
   onDeleteEvent: (id: string) => Promise<void>;
@@ -28,13 +29,14 @@ export default function AdminPanel({
   events,
   rsvps,
   members,
+  enquiries = [],
   onAddEvent,
   onEditEvent,
   onDeleteEvent,
   onUpdateMemberStatus,
   onReload
 }: AdminPanelProps) {
-  const [activeAdminTab, setActiveAdminTab] = useState<'events' | 'rsvps' | 'members' | 'supabase'>('events');
+  const [activeAdminTab, setActiveAdminTab] = useState<'events' | 'rsvps' | 'members' | 'enquiries' | 'supabase'>('events');
   const [dbStatus, setDbStatus] = useState<DbStatus | null>(null);
   const [copied, setCopied] = useState(false);
 
@@ -230,6 +232,14 @@ export default function AdminPanel({
               }`}
             >
               📋 Connecting Members
+            </button>
+            <button
+              onClick={() => setActiveAdminTab('enquiries')}
+              className={`w-full text-left rounded-xl px-3.5 py-2.5 text-xs font-semibold cursor-pointer select-none transition ${
+                activeAdminTab === 'enquiries' ? 'bg-black/10 dark:bg-white/10 text-slate-900 dark:text-white border border-black/5 dark:border-white/10 shadow-md' : 'text-slate-600 dark:text-slate-300 hover:bg-black/5 dark:bg-white/5 hover:text-slate-900 dark:text-white'
+              }`}
+            >
+              ✉️ Enquiries
             </button>
             <button
               onClick={() => setActiveAdminTab('supabase')}
@@ -658,6 +668,37 @@ export default function AdminPanel({
                       </div>
                     </div>
                   ))
+                )}
+              </div>
+            </div>
+          )}
+
+          {/* TAB: Enquiries List */}
+          {activeAdminTab === 'enquiries' && (
+            <div className="space-y-4 animate-fade-in" id="admin_enquiries_ledger">
+              <div className="text-left">
+                <h3 className="font-display font-extrabold text-slate-900 dark:text-white text-sm">General Enquiries</h3>
+              </div>
+              <div className="bg-slate-50 dark:bg-black/20 rounded-2xl border border-black/5 dark:border-white/10 p-4 overflow-x-auto text-left min-h-[250px]">
+                {enquiries.length === 0 ? (
+                  <div className="flex flex-col items-center justify-center pt-10 text-slate-500">
+                    <p className="text-xs font-semibold">No enquiries found</p>
+                  </div>
+                ) : (
+                  <div className="grid gap-3">
+                    {enquiries.map(enq => (
+                      <div key={enq.id} className="bg-white dark:bg-white/5 border border-black/5 dark:border-white/10 p-3 rounded-lg text-sm text-slate-700 dark:text-slate-300">
+                        <div className="flex justify-between items-start mb-2">
+                          <div>
+                            <strong className="text-slate-900 dark:text-white">{enq.name}</strong> 
+                            <span className="text-xs text-slate-500 dark:text-slate-400 ml-2">{enq.email}</span>
+                          </div>
+                          <span className="text-[10px] text-slate-400 bg-black/5 dark:bg-black/30 px-2 py-0.5 rounded">{new Date(enq.createdAt).toLocaleDateString()}</span>
+                        </div>
+                        <p className="text-xs whitespace-pre-wrap">{enq.message}</p>
+                      </div>
+                    ))}
+                  </div>
                 )}
               </div>
             </div>

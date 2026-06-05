@@ -20,12 +20,22 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
   const [success, setSuccess] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
 
-  const handleCopyLink = () => {
+  const handleShare = () => {
     const shareUrl = `${window.location.origin}?event=${event.id}`;
-    navigator.clipboard.writeText(shareUrl).then(() => {
-      setCopiedLink(true);
-      setTimeout(() => setCopiedLink(false), 2000);
-    });
+    if (navigator.share) {
+      navigator.share({
+        title: event.title,
+        text: `Check out this event: ${event.title}`,
+        url: shareUrl,
+      }).catch((err) => {
+        console.log("Error sharing", err);
+      });
+    } else {
+      navigator.clipboard.writeText(shareUrl).then(() => {
+        setCopiedLink(true);
+        setTimeout(() => setCopiedLink(false), 2000);
+      });
+    }
   };
 
   // Combine Flyer and Gallery images
@@ -262,7 +272,7 @@ END:VCALENDAR`;
 
                       <button
                         type="button"
-                        onClick={handleCopyLink}
+                        onClick={handleShare}
                         className="flex items-center gap-1 px-2 py-1 rounded bg-slate-200/70 dark:bg-black/40 border border-black/5 dark:border-white/10 hover:border-blue-550 hover:bg-blue-950/20 text-[9px] font-bold uppercase text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white transition cursor-pointer"
                       >
                         {copiedLink ? (

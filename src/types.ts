@@ -34,3 +34,12 @@ export interface JoiningMember {
   createdAt: string;
   status: 'Pending' | 'Contacted' | 'Welcome Pack Sent';
 }
+
+export interface Enquiry {
+  id: string;
+  name: string;
+  email: string;
+  message: string;
+  createdAt: string;
+  status: 'Unread' | 'Read' | 'Resolved';
+}

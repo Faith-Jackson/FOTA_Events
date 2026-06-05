@@ -3,13 +3,14 @@ import { motion, AnimatePresence } from 'motion/react';
 import { 
   Compass, Heart, Info, Clock, MapPin, Church, Calendar, Users, 
   Cpu, ArrowRight, ShieldCheck, RefreshCw, AlertCircle, Sparkles,
-  BookOpen, Flame, HeartHandshake, ShieldAlert
+  BookOpen, Flame, HeartHandshake, ShieldAlert, MessageCircleQuestion, MessageSquare
 } from 'lucide-react';
 
 import Navbar from './components/Navbar';
 import EventCard from './components/EventCard';
 import CalendarView from './components/CalendarView';
 import JoinForm from './components/JoinForm';
+import EnquiryForm from './components/EnquiryForm';
 import AIAssistant from './components/AIAssistant';
 import AdminPanel from './components/AdminPanel';
 import AdminLogin from './components/AdminLogin';
@@ -22,6 +23,7 @@ export default function App() {
   const [events, setEvents] = useState<FOTAEvent[]>([]);
   const [rsvps, setRsvps] = useState<RSVP[]>([]);
   const [members, setMembers] = useState<JoiningMember[]>([]);
+  const [enquiries, setEnquiries] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [selectedEventForWidget, setSelectedEventForWidget] = useState<FOTAEvent | null>(null);
@@ -37,15 +39,17 @@ export default function App() {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [eventsRes, rsvpsRes, membersRes] = await Promise.all([
+      const [eventsRes, rsvpsRes, membersRes, enquiriesRes] = await Promise.all([
         fetch('/api/events'),
         fetch('/api/rsvps'),
-        fetch('/api/members')
+        fetch('/api/members'),
+        fetch('/api/enquiries')
       ]);
 
       let eventsData = [];
       let rsvpsData = [];
       let membersData = [];
+      let enquiriesData = [];
 
       if (eventsRes.ok && eventsRes.headers.get("content-type")?.includes("application/json")) {
         eventsData = await eventsRes.json();
@@ -61,9 +65,14 @@ export default function App() {
         membersData = await membersRes.json();
       }
 
+      if (enquiriesRes.ok && enquiriesRes.headers.get("content-type")?.includes("application/json")) {
+        enquiriesData = await enquiriesRes.json();
+      }
+
       setEvents(eventsData);
       setRsvps(rsvpsData);
       setMembers(membersData);
+      setEnquiries(enquiriesData);
       if (eventsRes.ok) setError(null);
     } catch (err: any) {
       console.error(err);
@@ -357,20 +366,32 @@ export default function App() {
                       <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">No events scheduled. Check back shortly!</p>
                     </div>
                   ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="events-grid-panel">
+                    <motion.div 
+                      className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="events-grid-panel"
+                      initial="hidden"
+                      animate="show"
+                      variants={{
+                        hidden: { opacity: 0 },
+                        show: {
+                          opacity: 1,
+                          transition: { staggerChildren: 0.1 }
+                        }
+                      }}
+                    >
                       {events.map((evt) => (
-                        <EventCard 
-                          key={evt.id} 
-                          event={evt} 
-                          rsvps={rsvps} 
-                          onSelect={(selectedEvt) => setSelectedEventForWidget(selectedEvt)} 
-                          onAskAI={(selectedEvt) => {
-                            setAiTriggerEvent(selectedEvt);
-                            setIsAIOpen(true);
-                          }}
-                        />
+                        <motion.div key={evt.id} variants={{ hidden: { opacity: 0, y: 20 }, show: { opacity: 1, y: 0 } }}>
+                          <EventCard 
+                            event={evt} 
+                            rsvps={rsvps} 
+                            onSelect={(selectedEvt) => setSelectedEventForWidget(selectedEvt)} 
+                            onAskAI={(selectedEvt) => {
+                              setAiTriggerEvent(selectedEvt);
+                              setIsAIOpen(true);
+                            }}
+                          />
+                        </motion.div>
                       ))}
-                    </div>
+                    </motion.div>
                   )}
                 </div>
               )}
@@ -386,6 +407,13 @@ export default function App() {
               {activeTab === 'join' && (
                 <div id="join-tab-workbench" className="py-6">
                   <JoinForm onSubmitJoin={handleJoinSubmit} />
+                </div>
+              )}
+
+              {/* TAB: Enquiry Form */}
+              {activeTab === 'enquiries' && (
+                <div id="enquiries-tab-workbench" className="py-6">
+                  <EnquiryForm />
                 </div>
               )}
 
@@ -406,6 +434,7 @@ export default function App() {
                       events={events}
                       rsvps={rsvps}
                       members={members}
+                      enquiries={enquiries}
                       onAddEvent={handleAddEvent}
                       onEditEvent={handleEditEvent}
                       onDeleteEvent={handleDeleteEvent}
@@ -457,7 +486,8 @@ export default function App() {
         {[
           { id: 'events', label: 'Events', icon: Church },
           { id: 'calendar', label: 'Calendar', icon: Calendar },
-          { id: 'join', label: 'Join', icon: Users }
+          { id: 'join', label: 'Join', icon: Users },
+          { id: 'enquiries', label: 'Enquiry', icon: MessageSquare }
         ].map((item) => {
           const Icon = item.icon;
           const isActive = activeTab === item.id;
@@ -488,13 +518,13 @@ export default function App() {
             setAiTriggerEvent(null);
             setIsAIOpen(true);
           }}
-          className="fixed bottom-36 sm:bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 via-indigo-600 to-amber-500 text-slate-900 dark:text-white shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer group"
+          className="fixed bottom-36 sm:bottom-6 right-6 z-40 flex h-11 w-11 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 via-indigo-600 to-amber-500 text-slate-900 dark:text-white shadow-lg hover:scale-110 active:scale-95 transition cursor-pointer group"
           id="fota-ai-floating-fab"
         >
-          <Sparkles className="h-6 w-6 text-slate-900 dark:text-white group-hover:rotate-12 transition-transform duration-300" />
-          <span className="absolute -top-1 -right-1 flex h-3 w-3">
+          <MessageCircleQuestion className="h-5 w-5 text-slate-900 dark:text-white group-hover:rotate-12 transition-transform duration-300" />
+          <span className="absolute -top-1 -right-1 flex h-2.5 w-2.5">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
           </span>
         </motion.button>
       )}
