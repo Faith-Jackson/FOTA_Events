@@ -242,18 +242,18 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#020805] select-none flex flex-col justify-between text-slate-105 overflow-x-hidden" id="app_root_container">
+    <div className="relative min-h-screen bg-slate-50 dark:bg-[#020805] select-none flex flex-col justify-between text-slate-900 dark:text-slate-100 overflow-x-hidden" id="app_root_container">
       
-      {/* Animated Background Mesh (Thematic emerald & gold glows) */}
+      {/* Animated Background Mesh (Thematic blue & gold glows) */}
       <div className="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-5%] left-[-10%] w-[50%] h-[50%] bg-emerald-600/15 rounded-full blur-[130px]"></div>
+        <div className="absolute top-[-5%] left-[-10%] w-[50%] h-[50%] bg-blue-600/15 rounded-full blur-[130px]"></div>
         <div className="absolute bottom-[-5%] right-[-10%] w-[50%] h-[50%] bg-amber-600/10 rounded-full blur-[130px]"></div>
-        <div className="absolute top-[25%] right-[15%] w-[35%] h-[35%] bg-teal-500/10 rounded-full blur-[110px]"></div>
+        <div className="absolute top-[25%] right-[15%] w-[35%] h-[35%] bg-cyan-500/10 rounded-full blur-[110px]"></div>
       </div>
 
       {/* Dynamic Animated Notification Header if offline fallback */}
       {error && (
-        <div className="relative z-50 bg-amber-600 text-white py-2 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm text-center select-none" id="offline-fallback-banner">
+        <div className="relative z-50 bg-amber-600 text-slate-900 dark:text-white py-2 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 shadow-sm text-center select-none" id="offline-fallback-banner">
           <AlertCircle className="h-4 w-4 shrink-0" />
           <span>{error}</span>
           <button 
@@ -272,23 +272,23 @@ export default function App() {
       {/* Hero Header Presentation - Conditionally shown and heavily optimized for mobile */}
       {activeTab === 'events' && (
         <div className="relative z-10 px-4 pt-6 pb-2 sm:pt-12 sm:pb-6 text-center" id="app-hero-welcome-board">
-          <div className="max-w-4xl mx-auto backdrop-blur-xl bg-white/5 border border-white/10 rounded-2xl sm:rounded-[32px] p-5 sm:p-12 space-y-4 shadow-2xl">
+          <div className="max-w-4xl mx-auto backdrop-blur-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-2xl sm:rounded-[32px] p-5 sm:p-12 space-y-4 shadow-2xl">
             <motion.div 
               initial={{ scale: 0.9, opacity: 0 }}
               animate={{ scale: 1, opacity: 1 }}
               transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-[10px] sm:text-xs font-bold text-emerald-400 border border-emerald-500/20 uppercase tracking-widest"
+              className="inline-flex items-center gap-1.5 rounded-full bg-blue-500/10 px-3 py-1 text-[10px] sm:text-xs font-bold text-blue-400 border border-blue-500/20 uppercase tracking-widest"
             >
               <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5 animate-pulse" />
               Discover &bull; Preserve &bull; Declare
             </motion.div>
             
-            <h1 className="font-display text-xl sm:text-5xl font-black tracking-tight leading-tight text-white">
+            <h1 className="font-display text-xl sm:text-5xl font-black tracking-tight leading-tight text-slate-900 dark:text-white">
               Discover Firm Foundations <br />
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-300">In Uncompromising Truth</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-cyan-300 to-amber-300">In Uncompromising Truth</span>
             </h1>
             
-            <p className="text-slate-300 font-medium text-[11px] sm:text-sm max-w-2xl mx-auto leading-relaxed">
+            <p className="text-slate-600 dark:text-slate-300 font-medium text-[11px] sm:text-sm max-w-2xl mx-auto leading-relaxed">
               Step into a fellowship anchored in profound scriptural depth. Join Reverend Yomi Kasali and the FOTA community as we explore uncompromising biblical teachings and ignite real spiritual growth.
             </p>
 
@@ -301,7 +301,7 @@ export default function App() {
                     setSelectedEventForWidget(events[0]);
                   }
                 }}
-                className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-amber-500 hover:from-emerald-700 hover:to-amber-600 text-white font-bold text-[10px] sm:text-xs shadow-lg uppercase tracking-widest cursor-pointer transition-transform hover:scale-[1.02]"
+                className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl bg-gradient-to-r from-blue-600 to-amber-500 hover:from-blue-700 hover:to-amber-600 text-slate-900 dark:text-white font-bold text-[10px] sm:text-xs shadow-lg uppercase tracking-widest cursor-pointer transition-transform hover:scale-[1.02]"
               >
                 Get Integrated Today
               </button>
@@ -310,7 +310,7 @@ export default function App() {
                   setAiTriggerEvent(null);
                   setIsAIOpen(true);
                 }}
-                className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border border-white/10 bg-white/5 text-slate-300 font-bold text-[10px] sm:text-xs hover:border-emerald-500/50 hover:bg-white/10 hover:text-white uppercase tracking-widest cursor-pointer transition"
+                className="px-4 py-2.5 sm:px-5 sm:py-3 rounded-xl border border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/5 text-slate-600 dark:text-slate-300 font-bold text-[10px] sm:text-xs hover:border-blue-500/50 hover:bg-black/10 dark:bg-white/10 hover:text-slate-900 dark:text-white uppercase tracking-widest cursor-pointer transition"
               >
                 Connect to FOTA AI
               </button>
@@ -323,8 +323,8 @@ export default function App() {
       <main className="relative z-10 flex-1 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8 py-8" id="main-active-workbench">
         <AnimatePresence mode="wait">
           {loading ? (
-            <div className="flex flex-col items-center justify-center py-20 text-slate-400 font-medium text-xs space-y-3" key="loader">
-              <RefreshCw className="h-8 w-8 text-emerald-400 animate-spin" />
+            <div className="flex flex-col items-center justify-center py-20 text-slate-500 dark:text-slate-400 font-medium text-xs space-y-3" key="loader">
+              <RefreshCw className="h-8 w-8 text-blue-400 animate-spin" />
               <span>Gathering church registries & scriptural data...</span>
             </div>
           ) : (
@@ -339,22 +339,22 @@ export default function App() {
               {/* TAB: Main Assemblies Card list with Filter */}
               {activeTab === 'events' && (
                 <div className="space-y-8" id="assemblies-tab-workbench">
-                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">
+                  <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-black/5 dark:border-white/10 pb-5">
                     <div>
-                      <h2 className="font-display text-2xl font-black text-white flex items-center gap-1.5">
-                        <Church className="h-6 w-6 text-emerald-400" />
+                      <h2 className="font-display text-2xl font-black text-slate-900 dark:text-white flex items-center gap-1.5">
+                        <Church className="h-6 w-6 text-blue-400" />
                         Upcoming Events
                       </h2>
-                      <p className="text-xs text-slate-400 mt-0.5">Explore our sacred programs and confirm your attendance in real-time.</p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Explore our sacred programs and confirm your attendance in real-time.</p>
                     </div>
                   </div>
 
                   {/* Assemblies Cards lists */}
                   {events.length === 0 ? (
-                    <div className="text-center py-20 bg-white/5 backdrop-blur-xl rounded-3xl border border-white/10 max-w-xl mx-auto space-y-3 shadow-xl">
-                      <Compass className="h-12 w-12 text-emerald-400 mx-auto stroke-1 animate-pulse" />
-                      <h4 className="font-display font-extrabold text-white text-sm">No scheduled assemblies found</h4>
-                      <p className="text-xs text-slate-400 max-w-sm mx-auto">No events scheduled. Check back shortly!</p>
+                    <div className="text-center py-20 bg-black/5 dark:bg-white/5 backdrop-blur-xl rounded-3xl border border-black/5 dark:border-white/10 max-w-xl mx-auto space-y-3 shadow-xl">
+                      <Compass className="h-12 w-12 text-blue-400 mx-auto stroke-1 animate-pulse" />
+                      <h4 className="font-display font-extrabold text-slate-900 dark:text-white text-sm">No scheduled assemblies found</h4>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">No events scheduled. Check back shortly!</p>
                     </div>
                   ) : (
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="events-grid-panel">
@@ -451,7 +451,7 @@ export default function App() {
 
       {/* Mobile Sticky Main View Navigation Rail - Root-positioned to guarantee absolute coordinates safety */}
       <div 
-        className="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-white/10 bg-[#070c15]/95 backdrop-blur-xl py-2 flex justify-around text-slate-100 shadow-2xl" 
+        className="fixed bottom-0 left-0 right-0 z-50 md:hidden border-t border-black/5 dark:border-white/10 bg-slate-100 dark:bg-[#070c15]/95 backdrop-blur-xl py-2 flex justify-around text-slate-800 dark:text-slate-100 shadow-2xl" 
         id="nav_links_mobile_root"
       >
         {[
@@ -469,7 +469,7 @@ export default function App() {
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
               className={`flex flex-col items-center justify-center py-1 px-3 rounded-lg text-[9px] font-bold tracking-wider uppercase transition-all duration-200 cursor-pointer ${
-                isActive ? 'text-amber-400 bg-white/10' : 'text-slate-400'
+                isActive ? 'text-amber-400 bg-black/10 dark:bg-white/10' : 'text-slate-500 dark:text-slate-400'
               }`}
             >
               <Icon className="h-5 w-5 mb-0.5" />
@@ -488,10 +488,10 @@ export default function App() {
             setAiTriggerEvent(null);
             setIsAIOpen(true);
           }}
-          className="fixed bottom-36 sm:bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 via-indigo-600 to-amber-500 text-white shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer group"
+          className="fixed bottom-36 sm:bottom-6 right-6 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-gradient-to-br from-blue-500 via-indigo-600 to-amber-500 text-slate-900 dark:text-white shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer group"
           id="fota-ai-floating-fab"
         >
-          <Sparkles className="h-6 w-6 text-white group-hover:rotate-12 transition-transform duration-300" />
+          <Sparkles className="h-6 w-6 text-slate-900 dark:text-white group-hover:rotate-12 transition-transform duration-300" />
           <span className="absolute -top-1 -right-1 flex h-3 w-3">
             <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
             <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500"></span>
@@ -500,10 +500,10 @@ export default function App() {
       )}
 
       {/* Pure, elegant humblest page credit margins & structural warnings (No unrequested systems telemetry) */}
-      <footer className="border-t border-white/10 bg-black/20 pt-8 pb-32 sm:pb-8 select-none text-center relative z-10" id="fota_footer">
+      <footer className="border-t border-black/5 dark:border-white/10 bg-slate-200/50 dark:bg-black/20 pt-8 pb-32 sm:pb-8 select-none text-center relative z-10" id="fota_footer">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-widest">&copy; 2026 Foundation of Truth Assembly. FOTA Secretariat. All rights reserved.</p>
-          <p className="text-[10px] text-slate-400 mt-1 max-w-2xl mx-auto italic">
+          <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 max-w-2xl mx-auto italic">
             Connecting our assembly globally. Designed for structural scriptural instructions, occasional special events, fellowship retreats, and active member onboarding.
           </p>
           
@@ -513,10 +513,10 @@ export default function App() {
                 setActiveTab('admin');
                 window.scrollTo({ top: 0, behavior: 'smooth' });
               }}
-              className="text-[10px] text-slate-500 hover:text-emerald-400 uppercase tracking-widest font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
+              className="text-[10px] text-slate-500 hover:text-blue-400 uppercase tracking-widest font-bold flex items-center gap-1.5 cursor-pointer transition-colors"
               id="footer-admin-unlocked-trigger"
             >
-              <ShieldCheck className="h-3.5 w-3.5 text-slate-500 group-hover:text-emerald-400" />
+              <ShieldCheck className="h-3.5 w-3.5 text-slate-500 group-hover:text-blue-400" />
               <span>Secretariat &amp; Staff Administration Login</span>
             </button>
           </div>

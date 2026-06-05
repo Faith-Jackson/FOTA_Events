@@ -127,11 +127,11 @@ export default function AIAssistant({ isOpen, onClose, triggerEvent }: AIAssista
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 30 }}
           transition={{ type: "spring", stiffness: 260, damping: 25 }}
-          className="fixed sm:bottom-6 sm:right-6 bottom-20 right-4 left-4 sm:left-auto sm:w-96 w-auto h-[480px] sm:h-[550px] backdrop-blur-2xl bg-slate-950/95 border border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col text-white z-50" 
+          className="fixed sm:bottom-6 sm:right-6 bottom-20 right-4 left-4 sm:left-auto sm:w-96 w-auto h-[480px] sm:h-[550px] backdrop-blur-2xl bg-slate-950/95 border border-black/5 dark:border-white/10 rounded-2xl overflow-hidden shadow-2xl flex flex-col text-slate-900 dark:text-white z-50" 
           id="chat_root_panel"
         >
           {/* Bot Chat Header */}
-          <div className="bg-[#0c111e]/90 border-b border-white/10 p-4 flex items-center justify-between">
+          <div className="bg-[#0c111e]/90 border-b border-black/5 dark:border-white/10 p-4 flex items-center justify-between">
             <div className="flex items-center space-x-3 text-left">
               <div className="h-9 w-9 rounded-xl bg-blue-500/15 flex items-center justify-center border border-blue-500/30">
                 <Cpu className="h-4.5 w-4.5 text-blue-400" />
@@ -143,7 +143,7 @@ export default function AIAssistant({ isOpen, onClose, triggerEvent }: AIAssista
                     AI
                   </span>
                 </h3>
-                <span className="text-[10px] text-slate-400 mt-1 block">Powered by Groq &bull; Realtime Event Info</span>
+                <span className="text-[10px] text-slate-500 dark:text-slate-400 mt-1 block">Powered by Groq &bull; Realtime Event Info</span>
               </div>
             </div>
 
@@ -151,14 +151,14 @@ export default function AIAssistant({ isOpen, onClose, triggerEvent }: AIAssista
               <button 
                 onClick={clearChat}
                 title="Clear Context"
-                className="p-1.5 text-slate-400 hover:text-white hover:bg-white/10 rounded-lg transition cursor-pointer"
+                className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white hover:bg-black/10 dark:bg-white/10 rounded-lg transition cursor-pointer"
               >
                 <RefreshCw className="h-3.5 w-3.5" />
               </button>
               <button 
                 onClick={onClose}
                 title="Close chat"
-                className="p-1.5 text-slate-400 hover:text-rose-400 hover:bg-white/10 rounded-lg transition cursor-pointer"
+                className="p-1.5 text-slate-500 dark:text-slate-400 hover:text-rose-400 hover:bg-black/10 dark:bg-white/10 rounded-lg transition cursor-pointer"
               >
                 <X className="h-4 w-4" />
               </button>
@@ -166,7 +166,7 @@ export default function AIAssistant({ isOpen, onClose, triggerEvent }: AIAssista
           </div>
 
           {/* Messages Scroll Port */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-black/20" ref={scrollRef}>
+          <div className="flex-1 overflow-y-auto p-4 space-y-3.5 bg-slate-200/50 dark:bg-black/20" ref={scrollRef}>
             <AnimatePresence initial={false}>
               {messages.map((m) => {
                 const isBot = m.role === 'model';
@@ -179,8 +179,8 @@ export default function AIAssistant({ isOpen, onClose, triggerEvent }: AIAssista
                   >
                     <div className={`text-left max-w-[85%] rounded-2xl px-3.5 py-2.5 text-xs leading-relaxed ${
                       isBot 
-                        ? 'bg-white/10 text-slate-100 border border-white/5 rounded-tl-none font-sans shadow-md' 
-                        : 'bg-gradient-to-r from-blue-600 to-indigo-700 text-white rounded-tr-none font-medium'
+                        ? 'bg-black/10 dark:bg-white/10 text-slate-800 dark:text-slate-100 border border-white/5 rounded-tl-none font-sans shadow-md' 
+                        : 'bg-gradient-to-r from-blue-600 to-indigo-700 text-slate-900 dark:text-white rounded-tr-none font-medium'
                     }`}>
                       {isBot && (
                         <div className="flex items-center gap-1 text-[8px] font-bold uppercase tracking-wider text-blue-400 mb-0.5">
@@ -197,24 +197,24 @@ export default function AIAssistant({ isOpen, onClose, triggerEvent }: AIAssista
 
             {loading && (
               <div className="flex justify-start">
-                <div className="bg-white/10 border border-white/5 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs shadow-md flex items-center space-x-2 text-slate-300">
+                <div className="bg-black/10 dark:bg-white/10 border border-white/5 rounded-2xl rounded-tl-none px-3.5 py-2.5 text-xs shadow-md flex items-center space-x-2 text-slate-600 dark:text-slate-300">
                   <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-bounce [animation-delay:-0.3s]"></span>
                   <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-bounce [animation-delay:-0.15s]"></span>
                   <span className="h-1.5 w-1.5 rounded-full bg-blue-400 animate-bounce"></span>
-                  <span className="text-[10px] text-slate-400 font-medium pl-1">Gathering truth...</span>
+                  <span className="text-[10px] text-slate-500 dark:text-slate-400 font-medium pl-1">Gathering truth...</span>
                 </div>
               </div>
             )}
           </div>
 
           {/* Suggested Queries */}
-          <div className="p-2.5 bg-white/5 border-t border-white/10">
+          <div className="p-2.5 bg-black/5 dark:bg-white/5 border-t border-black/5 dark:border-white/10">
             <div className="flex gap-1 overflow-x-auto scrollbar-none pb-0.5">
               {suggestedQuestions.map((q) => (
                 <button
                   key={q}
                   onClick={() => handleSend(q)}
-                  className="text-[9px] font-bold uppercase tracking-wider rounded-lg bg-white/5 hover:bg-white/10 text-slate-300 border border-white/10 px-2.5 py-1.5 transition text-left shrink-0 cursor-pointer whitespace-nowrap"
+                  className="text-[9px] font-bold uppercase tracking-wider rounded-lg bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:bg-white/10 text-slate-600 dark:text-slate-300 border border-black/5 dark:border-white/10 px-2.5 py-1.5 transition text-left shrink-0 cursor-pointer whitespace-nowrap"
                 >
                   {q}
                 </button>
@@ -223,7 +223,7 @@ export default function AIAssistant({ isOpen, onClose, triggerEvent }: AIAssista
           </div>
 
           {/* Bottom Input Area */}
-          <div className="p-3 border-t border-white/10 bg-white/5">
+          <div className="p-3 border-t border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/5">
             <form 
               onSubmit={(e) => { e.preventDefault(); handleSend(input); }}
               className="flex gap-2"
@@ -234,12 +234,12 @@ export default function AIAssistant({ isOpen, onClose, triggerEvent }: AIAssista
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
                 disabled={loading}
-                className="flex-1 rounded-xl bg-black/30 border border-white/10 px-3 py-2 text-xs text-white outline-none focus:border-blue-500 placeholder-slate-400"
+                className="flex-1 rounded-xl bg-black/30 border border-black/5 dark:border-white/10 px-3 py-2 text-xs text-slate-900 dark:text-white outline-none focus:border-blue-500 placeholder-slate-400"
               />
               <button
                 type="submit"
                 disabled={loading || !input.trim()}
-                className="rounded-xl bg-gradient-to-r from-blue-500 to-indigo-650 hover:from-blue-600 hover:to-indigo-750 disabled:opacity-40 text-white p-2.5 transition shrink-0 flex items-center justify-center cursor-pointer shadow-md"
+                className="rounded-xl bg-gradient-to-r from-blue-500 to-indigo-650 hover:from-blue-600 hover:to-indigo-750 disabled:opacity-40 text-slate-900 dark:text-white p-2.5 transition shrink-0 flex items-center justify-center cursor-pointer shadow-md"
               >
                 <Send className="h-4 w-4" />
               </button>

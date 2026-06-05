@@ -92,20 +92,20 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 15 }}
           transition={{ type: "spring", duration: 0.5, bounce: 0.15 }}
-          className="relative transform overflow-hidden rounded-[32px] border border-white/10 bg-[#061009]/95 text-left shadow-2xl transition-all w-full max-w-lg flex flex-col"
+          className="relative transform overflow-hidden rounded-[32px] border border-black/5 dark:border-white/10 bg-[#061009]/95 text-left shadow-2xl transition-all w-full max-w-lg flex flex-col"
           id="event-flyer-widget-card"
         >
           {/* Dismiss button */}
           <button
             type="button"
             onClick={onClose}
-            className="absolute top-4 right-4 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 border border-white/10 text-white backdrop-blur-md hover:bg-black/90 transition cursor-pointer"
+            className="absolute top-4 right-4 z-50 flex h-9 w-9 items-center justify-center rounded-full bg-black/60 border border-black/5 dark:border-white/10 text-slate-900 dark:text-white backdrop-blur-md hover:bg-slate-50/90 dark:bg-black/90 transition cursor-pointer"
           >
             <X className="h-5 w-5" />
           </button>
 
           {/* Top Section: Beautiful Animated Image Frame */}
-          <div className="relative aspect-[16/10] w-full bg-neutral-900 overflow-hidden border-b border-white/10 select-none">
+          <div className="relative aspect-[16/10] w-full bg-neutral-900 overflow-hidden border-b border-black/5 dark:border-white/10 select-none">
             {/* Carousel Images */}
             <AnimatePresence mode="wait">
               <motion.img
@@ -125,13 +125,13 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#061009] via-[#061009]/40 to-transparent p-5 pt-10" />
 
             {/* Top Indicator Pills */}
-            <div className="absolute top-4 left-4 flex gap-1 bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-white/10">
+            <div className="absolute top-4 left-4 flex gap-1 bg-slate-200/70 dark:bg-black/40 backdrop-blur-md px-2.5 py-1 rounded-full border border-black/5 dark:border-white/10">
               {images.map((_, idx) => (
                 <button
                   key={idx}
                   onClick={() => setCurrentImageIndex(idx)}
                   className={`h-1.5 rounded-full transition-all duration-300 ${
-                    currentImageIndex === idx ? 'w-4.5 bg-emerald-400' : 'w-1.5 bg-white/40'
+                    currentImageIndex === idx ? 'w-4.5 bg-blue-400' : 'w-1.5 bg-white/40'
                   }`}
                   title={`View image ${idx + 1}`}
                 />
@@ -142,7 +142,7 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
 
           {/* Event Metadata */}
           <div className="px-6 pt-3 pb-2 text-left">
-            <h3 className="font-display text-xl sm:text-2xl font-black text-white leading-tight">
+            <h3 className="font-display text-xl sm:text-2xl font-black text-slate-900 dark:text-white leading-tight">
               {event.title}
             </h3>
             
@@ -157,14 +157,14 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
               </div>
             )}
 
-            <p className="mt-2 text-xs sm:text-sm text-slate-305 text-slate-300 leading-relaxed max-h-20 overflow-y-auto pr-1">
+            <p className="mt-2 text-xs sm:text-sm text-slate-305 text-slate-600 dark:text-slate-300 leading-relaxed max-h-20 overflow-y-auto pr-1">
               {event.description}
             </p>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 border-t border-b border-white/10 my-4 py-3 text-xs text-slate-300">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 border-t border-b border-black/5 dark:border-white/10 my-4 py-3 text-xs text-slate-600 dark:text-slate-300">
               <div className="flex items-center gap-2">
-                <Calendar className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span className="font-semibold text-slate-200">
+                <Calendar className="h-4 w-4 text-blue-400 shrink-0" />
+                <span className="font-semibold text-slate-700 dark:text-slate-200">
                   {new Date(event.date).toLocaleDateString('en', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}
                   {event.endDate && event.endDate !== event.date && (
                     <> - {new Date(event.endDate).toLocaleDateString('en', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' })}</>
@@ -172,8 +172,8 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
                 </span>
               </div>
               <div className="flex items-center gap-2">
-                <Clock className="h-4 w-4 text-emerald-400 shrink-0" />
-                <span className="font-semibold text-slate-200">
+                <Clock className="h-4 w-4 text-blue-400 shrink-0" />
+                <span className="font-semibold text-slate-700 dark:text-slate-200">
                   At {event.time}
                   {event.endTime && (
                     <> to {event.endTime}</>
@@ -181,8 +181,8 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
                 </span>
               </div>
               <div className="flex items-start gap-2 sm:col-span-2">
-                <MapPin className="h-4.5 w-4.5 text-emerald-400 shrink-0 mt-0.5" />
-                <span className="leading-tight text-slate-200">{event.location}</span>
+                <MapPin className="h-4.5 w-4.5 text-blue-400 shrink-0 mt-0.5" />
+                <span className="leading-tight text-slate-700 dark:text-slate-200">{event.location}</span>
               </div>
             </div>
           </div>
@@ -195,18 +195,18 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
                   initial={{ scale: 0.95, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.95, opacity: 0 }}
-                  className="flex flex-col items-center justify-center py-6 text-center bg-emerald-950/40 p-5 rounded-2xl border border-emerald-500/20"
+                  className="flex flex-col items-center justify-center py-6 text-center bg-blue-950/40 p-5 rounded-2xl border border-blue-500/20"
                   id="rsvp-success-banner"
                 >
-                  <CheckCircle2 className="h-12 w-12 text-emerald-400 mb-3 animate-bounce" />
-                  <h4 className="font-display font-black text-white text-lg">Seat Confirmed!</h4>
-                  <p className="text-xs text-slate-305 text-slate-300 mt-1 max-w-sm leading-relaxed">
-                    Welcome, <span className="text-white font-bold">{name}</span>! Your attendance details have been securely logged in our database registry. We look forward to fellowshiping together!
+                  <CheckCircle2 className="h-12 w-12 text-blue-400 mb-3 animate-bounce" />
+                  <h4 className="font-display font-black text-slate-900 dark:text-white text-lg">Seat Confirmed!</h4>
+                  <p className="text-xs text-slate-305 text-slate-600 dark:text-slate-300 mt-1 max-w-sm leading-relaxed">
+                    Welcome, <span className="text-slate-900 dark:text-white font-bold">{name}</span>! Your attendance details have been securely logged in our database registry. We look forward to fellowshiping together!
                   </p>
                   <div className="mt-4 flex gap-2">
                     <button
                       onClick={onClose}
-                      className="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-500 shadow-lg cursor-pointer max-w-xs uppercase tracking-wider"
+                      className="rounded-xl bg-blue-600 px-4 py-2 text-xs font-bold text-slate-900 dark:text-white hover:bg-blue-500 shadow-lg cursor-pointer max-w-xs uppercase tracking-wider"
                     >
                       Awesome, Dismiss
                     </button>
@@ -214,10 +214,10 @@ export default function EventWidget({ event, onClose, onSubmitRSVP }: EventWidge
                 </motion.div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-4" id="rsvp-collection-form">
-                  <div className="flex items-center justify-between gap-2 bg-white/5 p-2 rounded-xl border border-white/5 mb-3">
+                  <div className="flex items-center justify-between gap-2 bg-black/5 dark:bg-white/5 p-2 rounded-xl border border-white/5 mb-3">
                     <div className="flex items-center gap-1.5">
-                      <HeartHandshake className="h-4 w-4 text-emerald-400" />
-                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-200 font-display">Confirm Reservation</span>
+                      <HeartHandshake className="h-4 w-4 text-blue-400" />
+                      <span className="text-[11px] font-bold uppercase tracking-wider text-slate-700 dark:text-slate-200 font-display">Confirm Reservation</span>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -253,26 +253,26 @@ END:VCALENDAR`;
                           link.click();
                           document.body.removeChild(link);
                         }}
-                        className="flex items-center gap-1 px-2 py-1 rounded bg-black/40 border border-white/10 hover:border-emerald-550 hover:bg-emerald-950/20 text-[9px] font-bold uppercase text-slate-300 hover:text-white transition cursor-pointer"
+                        className="flex items-center gap-1 px-2 py-1 rounded bg-slate-200/70 dark:bg-black/40 border border-black/5 dark:border-white/10 hover:border-blue-550 hover:bg-blue-950/20 text-[9px] font-bold uppercase text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white transition cursor-pointer"
                         title="Download .ics Calendar File"
                       >
-                        <Calendar className="h-3 w-3 text-slate-400" />
+                        <Calendar className="h-3 w-3 text-slate-500 dark:text-slate-400" />
                         <span>Add to Calendar</span>
                       </button>
 
                       <button
                         type="button"
                         onClick={handleCopyLink}
-                        className="flex items-center gap-1 px-2 py-1 rounded bg-black/40 border border-white/10 hover:border-emerald-550 hover:bg-emerald-950/20 text-[9px] font-bold uppercase text-slate-300 hover:text-white transition cursor-pointer"
+                        className="flex items-center gap-1 px-2 py-1 rounded bg-slate-200/70 dark:bg-black/40 border border-black/5 dark:border-white/10 hover:border-blue-550 hover:bg-blue-950/20 text-[9px] font-bold uppercase text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:text-white transition cursor-pointer"
                       >
                         {copiedLink ? (
                           <>
-                            <Check className="h-3.5 w-3.5 text-emerald-400 animate-pulse" strokeWidth={3} />
-                            <span className="text-emerald-400 font-bold font-mono">Copied!</span>
+                            <Check className="h-3.5 w-3.5 text-blue-400 animate-pulse" strokeWidth={3} />
+                            <span className="text-blue-400 font-bold font-mono">Copied!</span>
                           </>
                         ) : (
                           <>
-                            <Share2 className="h-3 w-3 text-slate-400" />
+                            <Share2 className="h-3 w-3 text-slate-500 dark:text-slate-400" />
                             <span>Share invite</span>
                           </>
                         )}
@@ -285,9 +285,9 @@ END:VCALENDAR`;
                     
                     {/* Full Name field */}
                     <div className="relative">
-                      <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Full Name</label>
+                      <label className="block text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Full Name</label>
                       <div className="relative">
-                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 select-none">
+                        <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 dark:text-slate-400 select-none">
                           <User className="h-4 w-4" />
                         </span>
                         <input
@@ -297,7 +297,7 @@ END:VCALENDAR`;
                           onChange={(e) => setName(e.target.value)}
                           placeholder="e.g. Brother Samuel Lawson"
                           id="rsvp-field-name"
-                          className="w-full rounded-xl bg-black/40 border border-white/10 pl-9.5 pr-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30"
+                          className="w-full rounded-xl bg-slate-200/70 dark:bg-black/40 border border-black/5 dark:border-white/10 pl-9.5 pr-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
                         />
                       </div>
                     </div>
@@ -305,9 +305,9 @@ END:VCALENDAR`;
                     {/* Email and Phone grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       <div>
-                        <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Email Address</label>
+                        <label className="block text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Email Address</label>
                         <div className="relative">
-                          <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-400 select-none">
+                          <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-500 dark:text-slate-400 select-none">
                             <Mail className="h-4 w-4" />
                           </span>
                           <input
@@ -317,15 +317,15 @@ END:VCALENDAR`;
                             onChange={(e) => setEmail(e.target.value)}
                             placeholder="e.g. samuel@gmail.com"
                             id="rsvp-field-email"
-                            className="w-full rounded-xl bg-black/40 border border-white/10 pl-9.5 pr-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30"
+                            className="w-full rounded-xl bg-slate-200/70 dark:bg-black/40 border border-black/5 dark:border-white/10 pl-9.5 pr-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Phone Number</label>
+                        <label className="block text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Phone Number</label>
                         <div className="relative">
-                          <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-405 text-slate-400 select-none">
+                          <span className="absolute inset-y-0 left-0 flex items-center pl-3 text-slate-405 text-slate-500 dark:text-slate-400 select-none">
                             <Phone className="h-4 w-4" />
                           </span>
                           <input
@@ -335,7 +335,7 @@ END:VCALENDAR`;
                             onChange={(e) => setPhone(e.target.value)}
                             placeholder="e.g. +234 803 456 7890"
                             id="rsvp-field-phone"
-                            className="w-full rounded-xl bg-black/40 border border-white/10 pl-9.5 pr-4 py-2.5 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30"
+                            className="w-full rounded-xl bg-slate-200/70 dark:bg-black/40 border border-black/5 dark:border-white/10 pl-9.5 pr-4 py-2.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
                           />
                         </div>
                       </div>
@@ -344,8 +344,8 @@ END:VCALENDAR`;
                     {/* Choice of attendance status */}
                     <div className="grid grid-cols-5 gap-3.5 items-center">
                       <div className="col-span-2">
-                        <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5 font-sans">Commitment</label>
-                        <div className="flex bg-black/40 border border-white/10 rounded-xl p-0.5 justify-around w-full">
+                        <label className="block text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5 font-sans">Commitment</label>
+                        <div className="flex bg-slate-200/70 dark:bg-black/40 border border-black/5 dark:border-white/10 rounded-xl p-0.5 justify-around w-full">
                           {(['Attending', 'Maybe'] as const).map((s) => (
                             <button
                               key={s}
@@ -353,8 +353,8 @@ END:VCALENDAR`;
                               onClick={() => setStatus(s)}
                               className={`flex-1 text-[10px] font-bold rounded-lg py-1.5 transition-all cursor-pointer ${
                                 status === s 
-                                  ? 'bg-emerald-600/35 text-white shadow-md' 
-                                  : 'text-slate-400 hover:text-white'
+                                  ? 'bg-blue-600/35 text-slate-900 dark:text-white shadow-md' 
+                                  : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:text-white'
                               }`}
                             >
                               {s}
@@ -364,14 +364,14 @@ END:VCALENDAR`;
                       </div>
 
                       <div className="col-span-3">
-                        <label className="block text-[9px] font-bold text-slate-400 uppercase tracking-widest mb-1.5">Remarks / Remarks note</label>
+                        <label className="block text-[9px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mb-1.5">Remarks / Remarks note</label>
                         <input
                           type="text"
                           value={comment}
                           onChange={(e) => setComment(e.target.value)}
                           placeholder="e.g. coming with my spouse (optional)"
                           id="rsvp-field-comment"
-                          className="w-full rounded-xl bg-black/40 border border-white/10 px-3.5 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-emerald-500 focus:ring-1 focus:ring-emerald-500/30"
+                          className="w-full rounded-xl bg-slate-200/70 dark:bg-black/40 border border-black/5 dark:border-white/10 px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
                         />
                       </div>
                     </div>
@@ -382,7 +382,7 @@ END:VCALENDAR`;
                     type="submit"
                     disabled={submitting}
                     id="btn-rsvp-submit-execute"
-                    className="w-full mt-4 flex items-center justify-center rounded-xl bg-gradient-to-r from-emerald-600 to-amber-500 hover:from-emerald-700 hover:to-amber-600 text-white font-bold py-3 text-xs shadow-lg uppercase tracking-widest cursor-pointer transition-transform hover:scale-[1.01]"
+                    className="w-full mt-4 flex items-center justify-center rounded-xl bg-gradient-to-r from-blue-600 to-amber-500 hover:from-blue-700 hover:to-amber-600 text-slate-900 dark:text-white font-bold py-3 text-xs shadow-lg uppercase tracking-widest cursor-pointer transition-transform hover:scale-[1.01]"
                   >
                     {submitting ? 'Registering Attendance...' : 'Reserve My Seat Now'}
                   </button>

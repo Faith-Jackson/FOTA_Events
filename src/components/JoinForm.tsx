@@ -68,19 +68,19 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
   };
 
   return (
-    <div className="max-w-xl mx-auto backdrop-blur-xl bg-white/5 border border-white/10 rounded-3xl overflow-hidden shadow-2xl text-white" id="joining_form_root">
+    <div className="max-w-xl mx-auto backdrop-blur-xl bg-black/5 dark:bg-white/5 border border-black/5 dark:border-white/10 rounded-3xl overflow-hidden shadow-2xl text-slate-900 dark:text-white" id="joining_form_root">
       
       {/* Visual top border styling */}
       <div className="h-1.5 bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 w-full" />
 
       {/* Progress header */}
       {!complete && (
-        <div className="p-5 border-b border-white/10 flex items-center justify-between">
+        <div className="p-5 border-b border-black/5 dark:border-white/10 flex items-center justify-between">
           <div className="text-left">
-            <h2 className="font-display font-extrabold text-white text-lg">Foundation Fellowship</h2>
-            <div className="text-[10px] text-slate-400 font-semibold uppercase tracking-wider">Join Foundation of Truth Assembly</div>
+            <h2 className="font-display font-extrabold text-slate-900 dark:text-white text-lg">Foundation Fellowship</h2>
+            <div className="text-[10px] text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Join Foundation of Truth Assembly</div>
           </div>
-          <div className="flex items-center space-x-1.5 text-xs text-slate-400 font-bold select-none">
+          <div className="flex items-center space-x-1.5 text-xs text-slate-500 dark:text-slate-400 font-bold select-none">
             <span className={step >= 1 ? 'text-blue-400' : ''}>Profile</span>
             <span>&bull;</span>
             <span className={step >= 2 ? 'text-blue-400' : ''}>Interests</span>
@@ -101,12 +101,12 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
               className="text-center py-8"
               id="join-form-completed"
             >
-              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 mb-4 animate-bounce">
+              <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-blue-500/20 text-blue-400 mb-4 animate-bounce">
                 <Check className="h-6 w-6" />
               </div>
-              <h3 className="font-display font-black text-2xl text-white">Welcome to FOTA family!</h3>
+              <h3 className="font-display font-black text-2xl text-slate-900 dark:text-white">Welcome to FOTA family!</h3>
               <p className="text-slate-350 text-xs max-w-sm mx-auto mt-2.5 leading-relaxed">
-                Dear <strong className="text-white">{name}</strong>, your connection has been successfully received by our Welcoming Board. An elder will reach out to you within 48 hours to share your welcome pack and team introductions.
+                Dear <strong className="text-slate-900 dark:text-white">{name}</strong>, your connection has been successfully received by our Welcoming Board. An elder will reach out to you within 48 hours to share your welcome pack and team introductions.
               </p>
 
               {/* simulated invite welcome letter */}
@@ -115,13 +115,13 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                   <Sparkles className="h-3 w-3" />
                   Your Devotional Path Set
                 </span>
-                <p className="text-xs font-semibold text-white mt-1">"For I know the plans I have for you..." &bull; Jeremiah 29:11</p>
-                <p className="text-[11px] text-slate-300 mt-0.5">We look forward to seeing you at our next Sunday Worship Sanctuary at 9:30 AM!</p>
+                <p className="text-xs font-semibold text-slate-900 dark:text-white mt-1">"For I know the plans I have for you..." &bull; Jeremiah 29:11</p>
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">We look forward to seeing you at our next Sunday Worship Sanctuary at 9:30 AM!</p>
               </div>
 
               <button
                 onClick={handleReset}
-                className="mt-6 rounded-xl border border-white/10 bg-white/5 hover:bg-white/10 text-slate-200 font-semibold px-4 py-2 text-xs transition cursor-pointer"
+                className="mt-6 rounded-xl border border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/5 hover:bg-black/10 dark:bg-white/10 text-slate-700 dark:text-slate-200 font-semibold px-4 py-2 text-xs transition cursor-pointer"
               >
                 Register Another Submission
               </button>
@@ -138,15 +138,15 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                     className="space-y-4 text-left"
                   >
                     <div>
-                      <h3 className="font-display font-extrabold text-white text-base">Tell us about yourself</h3>
-                      <p className="text-xs text-slate-400 mt-1">Provide your basic contact information so we can connect you to FOTA pastors and community circles.</p>
+                      <h3 className="font-display font-extrabold text-slate-900 dark:text-white text-base">Tell us about yourself</h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Provide your basic contact information so we can connect you to FOTA pastors and community circles.</p>
                     </div>
 
                     <div className="space-y-3">
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Your Full Name</label>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Your Full Name</label>
                         <div className="relative">
-                          <User className="absolute left-3 top-2.5 h-4.5 w-4.5 text-slate-400" />
+                          <User className="absolute left-3 top-2.5 h-4.5 w-4.5 text-slate-500 dark:text-slate-400" />
                           <input
                             type="text"
                             placeholder="e.g. Samuel Jackson"
@@ -154,15 +154,15 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                             onChange={(e) => setName(e.target.value)}
                             required
                             id="join-form-name"
-                            className="w-full rounded-xl bg-black/20 border border-white/10 pl-10 pr-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
+                            className="w-full rounded-xl bg-slate-200/50 dark:bg-black/20 border border-black/5 dark:border-white/10 pl-10 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Email Address</label>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Email Address</label>
                         <div className="relative">
-                          <Mail className="absolute left-3 top-2.5 h-4.5 w-4.5 text-slate-400" />
+                          <Mail className="absolute left-3 top-2.5 h-4.5 w-4.5 text-slate-500 dark:text-slate-400" />
                           <input
                             type="email"
                             placeholder="e.g. samuel@fota-hope.com"
@@ -170,15 +170,15 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                             onChange={(e) => setEmail(e.target.value)}
                             required
                             id="join-form-email"
-                            className="w-full rounded-xl bg-black/20 border border-white/10 pl-10 pr-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
+                            className="w-full rounded-xl bg-slate-200/50 dark:bg-black/20 border border-black/5 dark:border-white/10 pl-10 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
                           />
                         </div>
                       </div>
 
                       <div>
-                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1">Mobile Number</label>
+                        <label className="block text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-1">Mobile Number</label>
                         <div className="relative">
-                          <Phone className="absolute left-3 top-2.5 h-4.5 w-4.5 text-slate-400" />
+                          <Phone className="absolute left-3 top-2.5 h-4.5 w-4.5 text-slate-500 dark:text-slate-400" />
                           <input
                             type="tel"
                             placeholder="e.g. +44 7911 123456"
@@ -186,7 +186,7 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                             onChange={(e) => setPhone(e.target.value)}
                             required
                             id="join-form-phone"
-                            className="w-full rounded-xl bg-black/20 border border-white/10 pl-10 pr-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
+                            className="w-full rounded-xl bg-slate-200/50 dark:bg-black/20 border border-black/5 dark:border-white/10 pl-10 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-500 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30"
                           />
                         </div>
                       </div>
@@ -203,8 +203,8 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                     className="space-y-4 text-left"
                   >
                     <div>
-                      <h3 className="font-display font-extrabold text-white text-base">Select Your Ministry / Growth Interests</h3>
-                      <p className="text-xs text-slate-400 mt-1">Which FOTA team or fellowship sphere are you interested or passioned about? (Select all that apply)</p>
+                      <h3 className="font-display font-extrabold text-slate-900 dark:text-white text-base">Select Your Ministry / Growth Interests</h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Which FOTA team or fellowship sphere are you interested or passioned about? (Select all that apply)</p>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="interests_badge_selector">
@@ -217,18 +217,18 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                             className={`p-3 rounded-xl border cursor-pointer select-none transition-all duration-200 ${
                               isSelected 
                                 ? 'bg-blue-550/20 bg-blue-500/10 border-blue-500/50 shadow-md ring-1 ring-blue-500/20' 
-                                : 'bg-white/5 border-white/10 hover:bg-white/10'
+                                : 'bg-black/5 dark:bg-white/5 border-black/5 dark:border-white/10 hover:bg-black/10 dark:bg-white/10'
                             }`}
                           >
                             <div className="flex items-center space-x-2">
-                              <div className={`h-4 w-4 rounded flex items-center justify-center border text-white transition-colors duration-150 ${
-                                isSelected ? 'bg-blue-500 border-blue-500' : 'bg-black/25 border-white/10'
+                              <div className={`h-4 w-4 rounded flex items-center justify-center border text-slate-900 dark:text-white transition-colors duration-150 ${
+                                isSelected ? 'bg-blue-500 border-blue-500' : 'bg-black/25 border-black/5 dark:border-white/10'
                               }`}>
                                 {isSelected && <Check className="h-3 w-3" />}
                               </div>
-                              <span className="text-xs font-bold text-white">{interest.label}</span>
+                              <span className="text-xs font-bold text-slate-900 dark:text-white">{interest.label}</span>
                             </div>
-                            <p className="text-[10px] text-slate-400 mt-0.5 ml-6">{interest.desc}</p>
+                            <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 ml-6">{interest.desc}</p>
                           </div>
                         );
                       })}
@@ -245,8 +245,8 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                     className="space-y-4 text-left"
                   >
                     <div>
-                      <h3 className="font-display font-extrabold text-white text-base">Tell us a bit about your heart</h3>
-                      <p className="text-xs text-slate-400 mt-1">Optionally detail your spiritual background, or write down any prayer requests you'd like the FOTA Intercessor team to support you with.</p>
+                      <h3 className="font-display font-extrabold text-slate-900 dark:text-white text-base">Tell us a bit about your heart</h3>
+                      <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Optionally detail your spiritual background, or write down any prayer requests you'd like the FOTA Intercessor team to support you with.</p>
                     </div>
 
                     <div className="space-y-3">
@@ -256,19 +256,19 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                           value={notes}
                           onChange={(e) => setNotes(e.target.value)}
                           rows={4}
-                          className="w-full rounded-xl bg-black/20 border border-white/10 px-3 py-2 text-xs text-white placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 resize-none"
+                          className="w-full rounded-xl bg-slate-200/50 dark:bg-black/20 border border-black/5 dark:border-white/10 px-3 py-2 text-xs text-slate-900 dark:text-white placeholder-slate-400 outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500/30 resize-none"
                         />
                       </div>
 
                       {/* Summary recap validation */}
-                      <div className="rounded-xl border border-white/10 bg-white/5 p-4 space-y-2 text-xs text-slate-300">
-                        <div className="font-bold text-white">Registration Summary:</div>
+                      <div className="rounded-xl border border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/5 p-4 space-y-2 text-xs text-slate-600 dark:text-slate-300">
+                        <div className="font-bold text-slate-900 dark:text-white">Registration Summary:</div>
                         <div className="grid grid-cols-3 gap-1 grid-rows-auto">
-                          <span className="text-slate-450 text-slate-400">Name:</span>
-                          <span className="col-span-2 font-semibold text-white">{name}</span>
-                          <span className="text-slate-450 text-slate-400">Email/Phone:</span>
-                          <span className="col-span-2 font-semibold text-white">{email} &bull; {phone}</span>
-                          <span className="text-slate-450 text-slate-400">Commitments:</span>
+                          <span className="text-slate-450 text-slate-500 dark:text-slate-400">Name:</span>
+                          <span className="col-span-2 font-semibold text-slate-900 dark:text-white">{name}</span>
+                          <span className="text-slate-450 text-slate-500 dark:text-slate-400">Email/Phone:</span>
+                          <span className="col-span-2 font-semibold text-slate-900 dark:text-white">{email} &bull; {phone}</span>
+                          <span className="text-slate-450 text-slate-500 dark:text-slate-400">Commitments:</span>
                           <span className="col-span-2 font-semibold text-blue-400">
                             {interests.length > 0 ? interests.join(', ') : 'General Congregation Member'}
                           </span>
@@ -280,12 +280,12 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
               </AnimatePresence>
 
               {/* Form Navigation Controls */}
-              <div className="flex justify-between items-center border-t border-white/10 pt-4" id="form-nav-controls">
+              <div className="flex justify-between items-center border-t border-black/5 dark:border-white/10 pt-4" id="form-nav-controls">
                 {step > 1 ? (
                   <button
                     type="button"
                     onClick={handlePrev}
-                    className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold hover:bg-white/10 text-slate-200 cursor-pointer"
+                    className="rounded-xl border border-black/5 dark:border-white/10 bg-black/5 dark:bg-white/5 px-4 py-2 text-xs font-semibold hover:bg-black/10 dark:bg-white/10 text-slate-700 dark:text-slate-200 cursor-pointer"
                   >
                     Back
                   </button>
@@ -298,7 +298,7 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                     type="button"
                     onClick={handleNext}
                     disabled={step === 1 && (!name || !email || !phone)}
-                    className="rounded-xl bg-white/15 text-white font-semibold px-4.5 py-2 text-xs disabled:opacity-30 hover:bg-white/20 transition cursor-pointer"
+                    className="rounded-xl bg-white/15 text-slate-900 dark:text-white font-semibold px-4.5 py-2 text-xs disabled:opacity-30 hover:bg-slate-200/50 dark:bg-black/20 dark:bg-white/20 transition cursor-pointer"
                   >
                     Continue
                   </button>
@@ -306,7 +306,7 @@ export default function JoinForm({ onSubmitJoin }: JoinFormProps) {
                   <button
                     type="submit"
                     disabled={submitting}
-                    className="rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white font-semibold px-5 py-2 text-xs transition cursor-pointer shadow-lg"
+                    className="rounded-xl bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-slate-900 dark:text-white font-semibold px-5 py-2 text-xs transition cursor-pointer shadow-lg"
                   >
                     {submitting ? 'Registering...' : 'Submit Connecting Card'}
                   </button>
